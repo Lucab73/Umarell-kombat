@@ -514,57 +514,59 @@
   /* Compatta la schermata di selezione su smartphone in orizzontale */
     @media screen and (max-height: 500px) and (orientation: landscape) {
       #screen-select {
-        padding: 8px 12px;
-        gap: 6px;
-        overflow: hidden;
+        padding: 6px 10px;
+        gap: 4px;
+        overflow-y: auto; /* Evita che il footer salga sopra le card su schermi molto bassi */
       }
-      .controls-hint {
-        display: none; /* Nasconde la guida da tastiera su mobile, recupera tanto spazio! */
+      .controls-hint,
+      .card-arena {
+        display: none;
       }
       .game-title {
-        font-size: 20px;
+        font-size: 16px;
       }
       .ui-btn {
-        padding: 4px 10px;
-        font-size: 11px;
+        padding: 4px 8px;
+        font-size: 10px;
       }
       #roster-grid {
-        grid-template-columns: repeat(4, 1fr) !important; /* Sempre tutti e 4 affiancati! */
-        gap: 8px;
-        margin: 4px 0;
-        min-height: 0;
+        grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+        gap: 6px;
+        margin: 2px 0;
+        flex: 0 0 auto; /* Impedisce alle card di schiacciarsi e andare sotto al footer */
       }
       .fighter-card {
-        padding: 6px 8px;
-        border-radius: 12px;
+        padding: 4px 6px;
+        border-radius: 10px;
         border-width: 2px;
       }
-      .card-name { font-size: 14px; }
-      .card-role { font-size: 9px; }
+      .card-name { font-size: 12px; }
+      .card-role { font-size: 9px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
       .card-preview {
         min-height: 0;
-        height: 85px;
-        margin: 4px 0;
+        height: 58px;
+        margin: 2px 0;
       }
       .card-preview img {
-        max-height: 80px;
-      }
-      .card-arena {
-        display: none; /* Nasconde la riga Arena dentro la card per compattare */
+        max-height: 54px;
       }
       .select-footer {
-        padding: 6px 10px;
-        border-radius: 12px;
+        flex-wrap: nowrap; /* Tiene Arena e FIGHT! sempre sulla stessa riga */
+        padding: 5px 8px;
+        border-radius: 10px;
+        margin-top: 2px;
       }
       #arena-select {
-        padding: 4px 8px;
-        font-size: 11px;
+        padding: 3px 6px;
+        font-size: 10px;
+        max-width: 170px;
       }
       #btn-start-fight {
-        font-size: 15px;
-        padding: 6px 22px;
+        font-size: 13px;
+        padding: 5px 16px;
+        flex-shrink: 0;
       }
-    }  
+    } 
   </style>
 </head>
 <body>
