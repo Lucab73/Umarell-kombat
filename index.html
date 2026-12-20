@@ -1481,8 +1481,22 @@
       ctx.restore();
     }
 
+    let lastTime = 0;
+    const FRAME_TIME = 1000 / 60; // 60 FPS fissi (~16.67 ms per frame)
+    let lastTime = 0;
+    const FRAME_TIME = 1000 / 60; // 60 FPS fissi (~16.67 ms per frame)
+
     function loop(now) {
       if (!running) return;
+      requestAnimationFrame(loop);
+
+      if (!lastTime) lastTime = now;
+      const elapsed = now - lastTime;
+
+      // Blocca la velocità a 60 FPS anche su schermi a 90Hz o 120Hz!
+      if (elapsed < FRAME_TIME) return;
+      lastTime = now - (elapsed % FRAME_TIME);
+
       const dt = Math.min(50, now - lastTs);
       lastTs = now;
 
@@ -1525,7 +1539,6 @@
       }
 
       drawScene();
-      requestAnimationFrame(loop);
     }
 
     // =========================================================================
