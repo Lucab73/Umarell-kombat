@@ -35,10 +35,10 @@
 
     #stage-frame {
       position: relative;
-      width: 100%;
-      max-width: 1280px;
+      height: calc(100dvh - 8px);
+      width: auto;
+      max-width: calc(100vw - 8px);
       aspect-ratio: 16 / 9;
-      max-height: calc(100dvh - 16px);
       background: #090d16;
       border: 3px solid #000;
       border-radius: 16px;
@@ -50,7 +50,6 @@
       display: block;
       width: 100%;
       height: 100%;
-      object-fit: contain;
       background: #090d16;
     }
 
@@ -716,7 +715,7 @@
     const LH = 720;
     const GROUND_Y = 635;
     const GRAVITY = 0.88;
-    const SPRITE_H = 315;
+    const SPRITE_H = 360;
     const KO_EDGE_MARGIN = 180;
     const KO_MIN_SEPARATION = 320;
 
@@ -1364,10 +1363,10 @@
       } else if (f.state === 'ko') {
         const koLoaded = spriteCache[f.data.id] && spriteCache[f.data.id].ko && spriteCache[f.data.id].ko.loaded;
         if (koLoaded) {
-          // STRICTLY positive scaleX so text ("ERROR 404", "FINE SEDUTA") is never mirrored
-          scaleX = 1.18;
-          scaleY = 1.0;
-          offsetY = 10;
+          // Mai specchiato + più grande per rendere ben leggibili i fumetti su smartphone
+          scaleX = 1.45;
+          scaleY = 1.32;
+          offsetY = 12;
         } else {
           // Fallback sprite rotates 90 degrees flat on the floor
           ctx.translate(0, -34);
