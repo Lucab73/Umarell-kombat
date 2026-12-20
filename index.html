@@ -490,6 +490,81 @@
     display: flex;
   }
 }
+  .touch-icon-btn {
+      padding: 0;
+      overflow: hidden;
+      background: transparent;
+      border: none;
+      box-shadow: none;
+      border-radius: 50%;
+      width: 56px;
+      height: 56px;
+    }
+    .touch-super-btn {
+      width: 62px;
+      height: 62px;
+    }
+    .touch-icon-btn img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      pointer-events: none;
+    }
+  /* Compatta la schermata di selezione su smartphone in orizzontale */
+    @media screen and (max-height: 500px) and (orientation: landscape) {
+      #screen-select {
+        padding: 8px 12px;
+        gap: 6px;
+        overflow: hidden;
+      }
+      .controls-hint {
+        display: none; /* Nasconde la guida da tastiera su mobile, recupera tanto spazio! */
+      }
+      .game-title {
+        font-size: 20px;
+      }
+      .ui-btn {
+        padding: 4px 10px;
+        font-size: 11px;
+      }
+      #roster-grid {
+        grid-template-columns: repeat(4, 1fr) !important; /* Sempre tutti e 4 affiancati! */
+        gap: 8px;
+        margin: 4px 0;
+        min-height: 0;
+      }
+      .fighter-card {
+        padding: 6px 8px;
+        border-radius: 12px;
+        border-width: 2px;
+      }
+      .card-name { font-size: 14px; }
+      .card-role { font-size: 9px; }
+      .card-preview {
+        min-height: 0;
+        height: 85px;
+        margin: 4px 0;
+      }
+      .card-preview img {
+        max-height: 80px;
+      }
+      .card-arena {
+        display: none; /* Nasconde la riga Arena dentro la card per compattare */
+      }
+      .select-footer {
+        padding: 6px 10px;
+        border-radius: 12px;
+      }
+      #arena-select {
+        padding: 4px 8px;
+        font-size: 11px;
+      }
+      #btn-start-fight {
+        font-size: 15px;
+        padding: 6px 22px;
+      }
+    }  
   </style>
 </head>
 <body>
@@ -556,10 +631,18 @@
           <button data-ctrl="right" type="button" class="touch-btn" style="background:#0f172a;color:#fff;font-size:18px">►</button>
         </div>
         <div class="touch-group">
-          <button data-ctrl="punch" type="button" class="touch-btn" style="background:#fbbf24;color:#020617">P</button>
-          <button data-ctrl="kick" type="button" class="touch-btn" style="background:#f97316;color:#fff">K</button>
-          <button data-ctrl="block" type="button" class="touch-btn" style="background:#38bdf8;color:#020617;font-size:11px">PAR</button>
-          <button id="touch-ex-btn" data-ctrl="special" type="button" class="touch-btn" style="background:#d946ef;color:#fff;width:54px;font-size:11px">SUP</button>
+          <button data-ctrl="punch" type="button" class="touch-btn touch-icon-btn" aria-label="Pugno">
+            <img src="assets/btn_punch.png" alt="Pugno" />
+          </button>
+          <button data-ctrl="kick" type="button" class="touch-btn touch-icon-btn" aria-label="Calcio">
+            <img src="assets/btn_kick.png" alt="Calcio" />
+          </button>
+          <button data-ctrl="block" type="button" class="touch-btn touch-icon-btn" aria-label="Parata">
+            <img src="assets/btn_block.png" alt="Parata" />
+          </button>
+          <button id="touch-ex-btn" data-ctrl="special" type="button" class="touch-btn touch-icon-btn touch-super-btn" aria-label="Super">
+            <img src="assets/btn_super.png" alt="Super" />
+          </button>
         </div>
       </div>
 
