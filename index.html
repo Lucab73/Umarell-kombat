@@ -566,6 +566,46 @@
         padding: 5px 16px;
         flex-shrink: 0;
       }
+      /* Rimpicciolisce e distanzia i pulsanti touch sugli schermi bassi (es. Samsung S25 Ultra) */
+      #touch-controls {
+        bottom: 6px;
+        padding: 0 8px;
+      }
+      .touch-group {
+        gap: 4px;
+      }
+      .touch-btn {
+        width: clamp(32px, 11dvh, 42px);
+        height: clamp(32px, 11dvh, 42px);
+        font-size: 13px;
+        border-radius: 10px;
+        opacity: 0.88;
+      }
+      .touch-icon-btn {
+        width: clamp(34px, 12dvh, 46px);
+        height: clamp(34px, 12dvh, 46px);
+        border-radius: 50%;
+      }
+      .touch-super-btn {
+        width: clamp(38px, 13.5dvh, 52px);
+        height: clamp(38px, 13.5dvh, 52px);
+      }
+
+      /* Compatta leggermente anche l'HUD superiore per liberare spazio ai lottatori */
+      #hud-overlay {
+        padding: 6px 10px;
+      }
+      .hp-shell {
+        height: 16px;
+      }
+      #hud-timer {
+        font-size: 18px;
+        padding: 2px 10px;
+      }
+      .hud-center-btns {
+        margin-top: 3px;
+        gap: 4px;
+      }
     } 
   </style>
 </head>
